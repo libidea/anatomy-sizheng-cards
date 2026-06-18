@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ====== CSS变量 - 由技能根据选择的风格注入 ====== */
+        :root {
+            /* 默认风格（医者蓝），可被替换 */
+            --card-bg: linear-gradient(180deg, #f0f7ff 0%, #e8f4fd 100%);
+            --card-border: 2px solid #1976d2;
+            --card-radius: 20px;
+            --title-color: #1565c0;
+            --title-font: "'Noto Sans SC', sans-serif";
+            --body-color: #37474f;
+            --accent-color: #42a5f5;
+            --accent-light: #bbdefb;
+            --quote-bg: #e3f2fd;
+            --decorative-color: #1976d2;
+            --tag-bg: #1565c0;
+            --tag-text: #ffffff;
+            --moral-bg: linear-gradient(135deg, #1565c0, #42a5f5);
+            --source-bg: #f5f5f5;
+            --source-text: #757575;
+        }
+
+        /* ====== 全局重置与基础样式 ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 30px 20px;
+            background-color: #e8eaf6;
+            font-family: 'Noto Sans SC', -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ====== 卡片主体 ====== */
+        .sz-card {
+            position: relative;
+            width: {{card_width}};
+            min-height: {{card_height}};
+            background: var(--card-bg);
+            border: var(--card-border);
+            border-radius: var(--card-radius);
+            box-shadow: 
+                0 10px 40px rgba(0, 0, 0, 0.08),
+                0 2px 8px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ====== 顶部装饰条 ====== */
+        .card-top-decor {
+            height: 6px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                var(--decorative-color) 20%,
+                var(--accent-color) 50%,
+                var(--decorative-color) 80%,
+                transparent 100%);
+            opacity: 0.8;
+        }
+
+        /* ====== 卡片内容区 ====== */
+        .card-body {
+            flex: 1;
+            padding: 28px 26px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* ====== 解剖学术语标签 ====== */
+        .anatomy-tag {
+            align-self: flex-start;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            font-size: 0.78em;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .anatomy-tag .tag-icon {
+            font-size: 1em;
+        }
+
+        /* ====== 主标题 ====== */
+        .card-title {
+            font-family: var(--title-font);
+            font-size: 1.45em;
+            font-weight: 700;
+            color: var(--title-color);
+            line-height: 1.35;
+            margin-bottom: 2px;
+        }
+
+        /* ====== 图文区域 ====== */
+        .card-visual {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--accent-light), white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 140px;
+            position: relative;
+        }
+
+        .card-visual img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-visual .visual-placeholder {
+            font-size: 3.5em;
+            opacity: 0.25;
+            user-select: none;
+        }
+
+        .visual-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.5));
+            color: white;
+            font-size: 0.72em;
+            padding: 12px 12px 8px;
+            text-align: center;
+        }
+
+        /* ====== 故事正文 ====== */
+        .card-story {
+            font-size: 0.92em;
+            color: var(--body-color);
+            line-height: 1.82;
+            text-align: justify;
+            text-indent: 2em;
+        }
+
+        /* ====== 分隔线 ====== */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--accent-color), 
+                transparent);
+            margin: 4px 0;
+            opacity: 0.5;
+        }
+
+        /* ====== 思政要点 ====== */
+        .card-moral {
+            background: var(--moral-bg);
+            color: white;
+            padding: 14px 18px;
+            border-radius: 10px;
+            font-size: 0.88em;
+            line-height: 1.65;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .moral-icon {
+            font-size: 1.15em;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .moral-text {
+            flex: 1;
+        }
+
+        /* ====== 名言引用 ====== */
+        .card-quote {
+            text-align: center;
+            padding: 12px 16px;
+            background: var(--quote-bg);
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .quote-text {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.9em;
+            color: var(--title-color);
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .quote-author {
+            font-size: 0.78em;
+            color: var(--source-text);
+            margin-top: 6px;
+            text-align: right;
+        }
+
+        /* ====== 来源信息 ====== */
+        .card-source {
+            background: var(--source-bg);
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 0.75em;
+            color: var(--source-text);
+            line-height: 1.6;
+        }
+
+        .source-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            margin-bottom: 3px;
+        }
+
+        .source-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .source-label {
+            flex-shrink: 0;
+            font-weight: 500;
+        }
+
+        .source-value a {
+            color: var(--accent-color);
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .source-value a:hover {
+            text-decoration: underline;
+        }
+
+        /* ====== 底部装饰 ====== */
+        .card-bottom-decor {
+            height: 4px;
+            background: linear-gradient(90deg,
+                var(--decorative-color),
+                var(--accent-color),
+                var(--decorative-color));
+            opacity: 0.6;
+        }
+
+        .card-footer-note {
+            text-align: center;
+            font-size: 0.68em;
+            color: var(--source-text);
+            padding: 8px;
+            opacity: 0.7;
+        }
+
+        /* ====== 主题分类角标 ====== */
+        .theme-badge {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: var(--accent-color);
+            color: white;
+            font-size: 0.68em;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        /* ====== 响应式适配 ====== */
+        @media (max-width: 450px) {
+            .sz-card {
+                width: 100% !important;
+                min-height: auto !important;
+            }
+            .card-body {
+                padding: 20px 18px 16px;
+            }
+            .card-title {
+                font-size: 1.25em;
+            }
+        }
+
+        /* ====== 打印样式 ====== */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .sz-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                width: 100%;
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <article class="sz-card">
+        <!-- 顶部装饰 -->
+        <div class="card-top-decor"></div>
+
+        <!-- 主题角标 -->
+        <div class="theme-badge">{{theme_emoji}} {{theme_name}}</div>
+
+        <!-- 内容区 -->
+        <div class="card-body">
+            <!-- 解剖学术语标签 -->
+            <span class="anatomy-tag">
+                <span class="tag-icon">{{term_emoji}}</span>
+                {{anatomy_term}}
+            </span>
+
+            <!-- 标题 -->
+            <h1 class="card-title">{{title}}</h1>
+
+            <!-- 图文区 -->
+            <div class="card-visual">
+                {{#if image_url}}
+                <img src="{{image_url}}" alt="{{anatomy_term}}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="visual-placeholder" style="display:none;">{{visual_icon}}</div>
+                {{else}}
+                <div class="visual-placeholder">{{visual_icon}}</div>
+                {{/if}}
+                <div class="visual-caption">{{visual_caption}}</div>
+            </div>
+
+            <!-- 故事正文 -->
+            <div class="card-story">
+                {{story}}
+            </div>
+
+            <!-- 分隔线 -->
+            <div class="divider"></div>
+
+            <!-- 思政要点 -->
+            <div class="card-moral">
+                <span class="moral-icon">💡</span>
+                <span class="moral-text"><strong>思政要点：</strong>{{moral}}</span>
+            </div>
+
+            {{#if quote}}
+            <!-- 名言引用 -->
+            <div class="card-quote">
+                <p class="quote-text">"{{quote}}"</p>
+                <p class="quote-author">—— {{quote_author}}</p>
+            </div>
+            {{/if}}
+
+            <!-- 来源信息 -->
+            <div class="card-source">
+                <div class="source-row">
+                    <span class="source-label">📎</span>
+                    <span class="source-value">来源：<strong>{{source_title}}</strong></span>
+                </div>
+                <div class="source-row">
+                    <span class="source-label">📰</span>
+                    <span class="source-value">发布：{{source_publisher}}</span>
+                </div>
+                <div class="source-row">
+                    <span class="source-label">🔗</span>
+                    <span class="source-value"><a href="{{source_url}}" target="_blank">{{source_url}}</a></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 卡片底部注释 -->
+        <p class="card-footer-note">解剖学课程思政教育卡片 · Anatomy SiZheng Card</p>
+
+        <!-- 底部装饰 -->
+        <div class="card-bottom-decor"></div>
+    </article>
+</body>
+</html>
